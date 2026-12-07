@@ -11,10 +11,10 @@ var DEBUG = 0
 
 
 export function DefaultOptions() {
-    this.airDrag = 0.1
+    this.airDrag = 0.91
     this.fluidDrag = 0.4
-    this.fluidDensity = 2.0
-    this.gravity = [0, -10, 0]
+    this.fluidDensity = 1.2
+    this.gravity = [0, -32, 0]
     this.minBounceImpulse = .5 // lowest collision impulse that bounces
 }
 
@@ -34,10 +34,10 @@ export function DefaultOptions() {
  * 
  * ```js
  * {
- *     airDrag: 0.1,
+ *     airDrag: 0.91,
  *     fluidDrag: 0.4,
- *     fluidDensity: 2.0,
- *     gravity: [0, -10, 0],
+ *     fluidDensity: 1.2,
+ *     gravity: [0, -32, 0],
  *     minBounceImpulse: .5, // lowest collision impulse that bounces
  * }
  * ```
@@ -49,9 +49,9 @@ export function DefaultOptions() {
 export function Physics(opts, testSolid, testFluid) {
     opts = Object.assign(new DefaultOptions(), opts)
 
-    this.gravity = opts.gravity || [0, -10, 0]
-    this.airDrag = opts.airDrag || 0.1
-    this.fluidDensity = opts.fluidDensity || 2.0
+    this.gravity = opts.gravity || [0, -32, 0]
+    this.airDrag = opts.airDrag || 0.91
+    this.fluidDensity = opts.fluidDensity || 1.2
     this.fluidDrag = opts.fluidDrag || 0.4
     this.minBounceImpulse = opts.minBounceImpulse
     this.bodies = []
